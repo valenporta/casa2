@@ -1,0 +1,262 @@
+:root {
+  --bg: #f1f1f1;
+  --green: #5d735e;
+  --green-dark: #486149;
+  --text: #2f3c2f;
+  --chip-bg: #d8d8d8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.navbar {
+  width: min(1120px, calc(100% - 74px));
+  margin: 34px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand,
+.footer-brand {
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand span,
+.footer-brand span {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.brand small,
+.footer-brand small {
+  margin-top: -2px;
+  font-size: 27px;
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.menu {
+  display: flex;
+  gap: 38px;
+}
+
+.menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pill-button {
+  align-items: center;
+  appearance: none;
+  background: var(--green);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 18px;
+  font-weight: 700;
+  height: 42px;
+  justify-content: center;
+  min-width: 206px;
+  text-decoration: none;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.pill-button--small {
+  font-size: 10px;
+  height: 36px;
+  min-width: 86px;
+  font-weight: 600;
+}
+
+.pill-button:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+.services-page {
+  width: min(1120px, calc(100% - 74px));
+  margin: 0 auto;
+}
+
+.services-hero {
+  margin: 120px auto 94px;
+  text-align: center;
+}
+
+.services-hero h1 {
+  margin: 0;
+  color: var(--green-dark);
+  font-size: clamp(28px, 3.1vw, 49px);
+  font-weight: 500;
+}
+
+.services-hero em {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.section {
+  padding: 26px 0;
+  text-align: center;
+}
+
+.section h2 {
+  margin: 0 0 40px;
+  color: var(--green-dark);
+  font-size: clamp(36px, 3.2vw, 52px);
+  font-weight: 700;
+}
+
+.chips-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 28px;
+}
+
+.chip {
+  background: var(--chip-bg);
+  border-radius: 999px;
+  color: var(--green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 24px;
+  font-size: clamp(20px, 1.9vw, 34px);
+  font-weight: 500;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.methodology-copy {
+  margin: 0 auto 28px;
+  width: min(900px, 90%);
+  font-size: clamp(14px, 1.25vw, 20px);
+  line-height: 1.42;
+}
+
+.tools-grid {
+  margin-inline: auto;
+  width: min(1020px, 94%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 4px 8px;
+  background: #ececec;
+  color: #606060;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.section--trusted {
+  min-height: 420px;
+  padding-bottom: 70px;
+}
+
+.footer {
+  background: #6f816e;
+  color: #fff;
+  margin-top: 10px;
+  padding: 72px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footer .footer-brand {
+  color: #fff;
+}
+
+.footer-links,
+.footer-contact {
+  display: grid;
+  gap: 10px;
+}
+
+.footer a,
+.footer h3 {
+  margin: 0;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.footer-contact a {
+  font-weight: 500;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+
+.reveal--active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .navbar,
+  .services-page {
+    width: calc(100% - 30px);
+  }
+
+  .navbar {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .menu {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .chip {
+    font-size: 20px;
+  }
+
+  .footer {
+    flex-direction: column;
+    padding: 56px 28px;
+  }
+}
